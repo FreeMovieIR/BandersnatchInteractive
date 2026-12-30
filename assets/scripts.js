@@ -979,28 +979,14 @@
 		updateResumeBanner();
 	}
 
-	function loadVideoFile(file) {
-		if (!file) return;
-		const validExt = /\.(mkv|mp4|webm|m4v|mov)$/i.test(file.name);
-		if (!file.type.startsWith('video/') && !validExt) {
-			showLauncherStatus(t('invalidFile'), true);
-			return;
-		}
-		const statusEl = document.getElementById('launcher-status');
-		if (statusEl) statusEl.hidden = true;
-
-		if (currentObjectUrl) {
-			URL.revokeObjectURL(currentObjectUrl);
-		}
-		currentObjectUrl = URL.createObjectURL(file);
-
+	function attachVideoSource(src) {
 		const video = getVideo();
 		const wrapper = document.getElementById('wrapper-video');
 		const launcher = document.getElementById('file-selector');
 		document.getElementById('player-error').hidden = true;
 		document.getElementById('duration-warning').hidden = true;
 
-		video.src = currentObjectUrl;
+		video.src = src;
 		launcher.hidden = true;
 		wrapper.hidden = false;
 
@@ -1031,6 +1017,42 @@
 			updatePlayPauseUI();
 			wakeControls();
 		});
+	}
+
+	function loadVideoUrl(rawUrl) {
+		try {
+			const parsed = new URL(String(rawUrl || ''));
+			if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+				return false;
+			}
+			if (currentObjectUrl) {
+				URL.revokeObjectURL(currentObjectUrl);
+				currentObjectUrl = null;
+			}
+			const statusEl = document.getElementById('launcher-status');
+			if (statusEl) statusEl.hidden = true;
+			attachVideoSource(parsed.href);
+			return true;
+		} catch (err) {
+			return false;
+		}
+	}
+
+	function loadVideoFile(file) {
+		if (!file) return;
+		const validExt = /\.(mkv|mp4|webm|m4v|mov)$/i.test(file.name);
+		if (!file.type.startsWith('video/') && !validExt) {
+			showLauncherStatus(t('invalidFile'), true);
+			return;
+		}
+		const statusEl = document.getElementById('launcher-status');
+		if (statusEl) statusEl.hidden = true;
+
+		if (currentObjectUrl) {
+			URL.revokeObjectURL(currentObjectUrl);
+		}
+		currentObjectUrl = URL.createObjectURL(file);
+		attachVideoSource(currentObjectUrl);
 	}
 
 	function initApp() {
@@ -1256,6 +1278,21 @@
 		});
 
 		window.addEventListener('hashchange', () => playHash(window.location.hash));
+
+		// Optional direct stream URL support (?src=... or ?url=...)
+		const params = new URLSearchParams(window.location.search);
+		const remoteSrc = params.get('src') || params.get('url');
+		if (remoteSrc) {
+			const choiceParam = params.get('choiceLang');
+			if (choiceParam && ['fa', 'en', 'fr', 'ru'].includes(choiceParam)) {
+				applyChoiceLanguage(choiceParam);
+			}
+			const subParam = params.get('sub') || params.get('subtitle');
+			if (subParam) {
+				setSubtitleTrack(subParam);
+			}
+			loadVideoUrl(remoteSrc);
+		}
 	}
 
 	if (document.readyState === 'loading') {
