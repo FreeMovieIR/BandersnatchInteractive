@@ -1031,7 +1031,10 @@
 			}
 			const statusEl = document.getElementById('launcher-status');
 			if (statusEl) statusEl.hidden = true;
-			attachVideoSource(parsed.href);
+			const finalSrc = (window.location.protocol === 'https:' && parsed.protocol === 'http:')
+				? `https://freemovie-stream-proxy.pluginyoast.workers.dev/proxy?url=${encodeURIComponent(parsed.href)}`
+				: parsed.href;
+			attachVideoSource(finalSrc);
 			return true;
 		} catch (err) {
 			return false;
