@@ -1,191 +1,413 @@
 <!DOCTYPE html>
-
-<!--
-	This is free and unencumbered software released into the public domain.
-
-	Anyone is free to copy, modify, publish, use, compile, sell, or
-	distribute this software, either in source code form or as a compiled
-	binary, for any purpose, commercial or non-commercial, and by any
-	means.
-
-	In jurisdictions that recognize copyright laws, the author or authors
-	of this software dedicate any and all copyright interest in the
-	software to the public domain. We make this dedication for the benefit
-	of the public at large and to the detriment of our heirs and
-	successors. We intend this dedication to be an overt act of
-	relinquishment in perpetuity of all present and future rights to this
-	software under copyright law.
-
-	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-	EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-	MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-	IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-	OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-	ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-	OTHER DEALINGS IN THE SOFTWARE.
-
-	For more information, please refer to <http://unlicense.org>
--->
-
-<html lang="en">
+<html lang="en" dir="ltr">
 
 <head>
 	<meta charset="utf-8">
-
-	<title>Bandersnatch Interactive Player</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Bandersnatch Interactive Player | FreeMovie</title>
 	<meta name="description"
-		content="Stand-alone open-source interactive HTML player for Black Mirror - Bandersnatch" />
-	<meta name="keywords" content="Bandersnatch,Bandersnatch Interactive Player,Interactive Player,watch," />
-	<script src="assets/bandersnatch.js"></script>
-	<script src="assets/choices/ru.js"></script>
-	<script src="assets/choices/en.js"></script>
-	<script src="assets/choices/fr.js"></script>
-	<script src="assets/SegmentMap.js"></script>
-	<script src="assets/scripts.js"></script>
-	<script>
-		// keep localizable strings out of scripts.js
-		function askReset() {
-			if (confirm('Are you sure you want to reset all choices, breadcrumbs, and watched scenes?'))
-				reset();
-		}
-	</script>
-
+		content="Open-source interactive HTML5 player for Black Mirror: Bandersnatch with Persian &amp; 15 other subtitle tracks, branching history, and custom player controls." />
+	<meta name="theme-color" content="#0a0a0c">
+	<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+		media="print" onload="this.media='all'">
 	<link rel="stylesheet" type="text/css" href="assets/styles.css">
+	<script src="assets/bandersnatch.js" defer></script>
+	<script src="assets/choices/fa.js" defer></script>
+	<script src="assets/choices/en.js" defer></script>
+	<script src="assets/choices/fr.js" defer></script>
+	<script src="assets/choices/ru.js" defer></script>
+	<script src="assets/SegmentMap.js" defer></script>
+	<script src="assets/scripts.js" defer></script>
 </head>
 
 <body>
-	<div>
-		<div id="c">
-			<section role="banner">
-				<div id="file-selector">
-					<div class="file-area">
-						<div class="contact">
-							<div>
-								<span class="default">You can select translation of choices: </span>
-								<select id="choice-translation">
-									<option value="ru">Russian</option>
-									<option value="en" selected>English</option>
-									<option value="fr">French</option>
-								</select>
-								<br>
-								This player remembers your choices and watch history: <a
-								href="javascript:askReset()">Reset all</a>
-							</div>
-							<p>
-								Authors:
-								<a href="https://github.com/joric/bandersnatch/">Original version</a> - <a
-									href="https://github.com/joric/">joric</a> |
-								Web page, subtitles - <a href="https://github.com/mehotkhan">Mehotkhan</a> |
-								Many fixes, improvements, and everything else - <a
-									href="https://github.com/CyberShadow">CyberShadow</a>						
-							</p>
-						</div>
-						<input id="fileinput" type="file">
-						<div class="file-dummy">
-							<h2>Bandersnatch Interactive Player</h2>
-							<span class="default">Select Bandersnatch video file ( 5:12:14 ) </span>
-							<span class="success">Great, your file is selected</span>
-							<ul class="file-tips">
-								<li>This player is known to work only on Google Chrome or Chromium.</li>
-								<li>Obtain the Bandersnatch video file (duration should be 5:12:14).<br>
-									Tested with <code>Black.Mirror.Bandersnatch.2018.720p.WEB-DL.x264.DUAL.mkv</code>,<br>
-									<code>Black.Mirror.Bandersnatch.2018.MULTi.1080p.NF.WEB-DL.x264-NSP.mkv</code>,<br>
-									<code>Black.Mirror.Bandersnatch.2018.MULTi.720p.NF.WEB-DL.x264-NSP.mkv</code>.
-									
-								</li>
-								<li>Drag it on top of this box (or click here to select it).</li>
-								<li>Subtitles in many languages are available. If you the french audio you can chose French Forced Subtitle</li>
-								<li>To change the subtitle:
-									<ol>
-										<li>Right click on the video</li>
-										<li>Enable "Show controls"</li>
-										<li>Click on the <span class="menu-item"></span> in the bottom-right</li>
-										<li>Select the desired subtitle</li>
-										<li>You can now hide the player controls in the same way as step 1-2.</li>
-									</ol>
-								</li>
-								<li>Note: do not use the "full screen" button in the video player if you enable "Show
-									controls".
-									Choice selection interface will not be visible if you do this.</li>
-							</ul>
-
-							<ul class="controls-tips">
-								<h6>Keyboard controls</h6>
-								<li><kbd>F</kbd> - Toggle fullscreen</li>
-								<li><kbd>R</kbd> - Restart video</li>
-								<li><kbd>→</kbd> / <kbd>←</kbd> - Jump to the next / previous segment (or interaction
-									zone)</li>
-								<li><kbd>↑</kbd> / <kbd>↓</kbd> - Speed up / slow down playback</li>
-								<li><kbd>Space</kbd> - Toggle play and pause</li>
-							</ul>
-						</div>
-					</div>
-
-				</div>
-				<div id="wrapper-video">
-					<video id="video" preload="metadata">
-						<source id="video-source" src="">
-						<track label="English" kind="subtitles" srclang="en"
-							src="subtitle/Black.Mirror.Bandersnatch.2018.WEBRip.x264-NoGRP.vtt" default>
-						<track label="Persian" kind="subtitles" srclang="en"
-							src="subtitle/Black.Mirror.Bandersnatch.2018.WEBRip.x264-NoGRP-persian-vtt-sharp.vtt">
-						<track label="Arabic" kind="subtitles" srclang="en"
-							src="subtitle/Black.Mirror.Bandersnatch.2018-arabic.vtt">
-						<track label="Spanish" kind="subtitles" srclang="en"
-							src="subtitle/Black.Mirror.Bandersnatch.2018.720p.espanish.vtt">
-						<track label="Hebrew" kind="subtitles" srclang="en"
-							src="subtitle/Black.Mirror.Bandersnatch.2018.Web-05.12.14-NF-UniHebSubs-hebrew.vtt">
-						<track label="Portuguese" kind="subtitles" srclang="en"
-							src="subtitle/Black.Mirror.Bandersnatch.2018.WEBRip.720p.portuguese.vtt">
-						<track label="Greek" kind="subtitles" srclang="en"
-							src="subtitle/black-mirror-bandersnatch-2018-nf-web-dl-720p-greek.vtt">
-						<track label="Turkish" kind="subtitles" srclang="en"
-							src="subtitle/BlackMirror.Bandersnatch-Turkish.vtt">
-						<track label="Polish" kind="subtitles" srclang="en"
-							src="subtitle/Czarne.lustro_.Bandersnatch.WEBRip.Netflix.pl.vtt">
-						<track label="Indonesian" kind="subtitles" srclang="en"
-							src="subtitle/Black.Mirror.Bandersnatch.2018.WEBRip.x264-NoGRP-Indonesian-vtt-sharp.vtt">
-						<track label="Russian" kind="subtitles" srclang="ru"
-							src="subtitle/BlackMirror.Bandersnatch-russian.vtt">
-						<track label="French" kind="subtitles" srclang="fr"
-							src="subtitle/Black.Mirror_.Bandersnatch.French.WEBRip.Netflix.vtt">
-						<track label="French Forced" kind="subtitles" srclang="de"
-							src="subtitle/Black.Mirror.Bandersnatch.2018.MULTi.1080p.NF.WEB-DL.x264-NSP_track9_[fre].vtt">
-
-						<track label="Hungarian" kind="subtitles" srclang="hu"
-							src="subtitle/Black.Mirror.Bandersnatch.2018.720p.WEBRip.XviD.AC3-FGT-Hungarian.vtt">
-
-						<track label="Korean" kind="subtitles" srclang="kr"
-							src="subtitle/[SubtitleTools.com] Black.Mirror.Bandersnatch.2018.REPACK.1080p.WEB.X264-DEFLATE.Korean.vtt">
-						<track label="German" kind="subtitles" srclang="de"
-							src="subtitle/Black.Mirror.Bandersnatch.2018.WEBRip.Netflix.German.vtt">
-					</video>
-					<div class="controls">
-						<div id="choiceCaption"></div>
-						<div id="progress"></div>
-						<div class="buttons">
-							<ul id="choices"></ul>
-							<ul id="interactionZones"></ul>
-							<ul id="nextSegments"></ul>
-							<ul id="nextSegment"></ul>
-						</div>
+	<div id="c" class="app-shell">
+		<!-- Launcher / File Selector View -->
+		<div id="file-selector" class="launcher">
+			<header class="site-header">
+				<div class="brand">
+					<span class="brand-mark" aria-hidden="true">BS</span>
+					<div class="brand-text">
+						<span class="brand-title">Bandersnatch</span>
+						<span class="brand-sub" data-i18n="brandSub">Interactive Player by FreeMovie</span>
 					</div>
 				</div>
 
+				<div class="header-actions">
+					<div class="lang-switch" role="group" aria-label="UI language">
+						<button type="button" class="lang-btn" id="ui-lang-fa" data-lang="fa" aria-pressed="false">فارسی</button>
+						<button type="button" class="lang-btn is-active" id="ui-lang-en" data-lang="en" aria-pressed="true">EN</button>
+					</div>
+					<button type="button" class="btn btn-ghost btn-sm" id="btn-open-reset" data-i18n="resetBtn">Reset progress</button>
+				</div>
+			</header>
+
+			<main class="launcher-main">
+				<section class="drop-column" aria-labelledby="launcher-heading">
+					<div class="launcher-intro">
+						<h1 id="launcher-heading" data-i18n="heroTitle">Black Mirror: Bandersnatch</h1>
+						<p class="lead" data-i18n="heroDesc">
+							Play the full 5:12:14 interactive film directly in your browser. Your choices, branch memory, and subtitles stay local on your device.
+						</p>
+					</div>
+
+					<div id="launcher-status" class="status-banner" role="alert" hidden></div>
+
+					<div class="dropzone" id="dropzone">
+						<input id="fileinput" type="file" accept="video/*,.mkv,.mp4,.webm" aria-label="Select Bandersnatch video file">
+						<label for="fileinput" class="dropzone-label">
+							<span class="dropzone-icon" aria-hidden="true">
+								<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+									<polyline points="17 8 12 3 7 8" />
+									<line x1="12" y1="3" x2="12" y2="15" />
+								</svg>
+							</span>
+							<span class="dropzone-title" data-i18n="dropTitle">Drop your Bandersnatch video file here</span>
+							<span class="dropzone-meta" data-i18n="dropMeta">Expected duration: 5:12:14 (MKV / MP4 / WebM)</span>
+							<span class="btn btn-secondary dropzone-cta" data-i18n="chooseFile">Browse local file</span>
+						</label>
+					</div>
+
+					<div class="download-card">
+						<div class="download-copy">
+							<h2 data-i18n="dlTitle">Don't have the video file yet?</h2>
+							<p data-i18n="dlDesc">Download Black Mirror: Bandersnatch (5:12:14 interactive cut) from FreeMovie, then drop it above.</p>
+						</div>
+						<a class="btn btn-primary"
+							id="freemovie-download-link"
+							href="https://freemovieir.github.io/movie/index.html?id=569547"
+							target="_blank"
+							rel="noopener noreferrer">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+								<polyline points="7 10 12 15 17 10" />
+								<line x1="12" y1="15" x2="12" y2="3" />
+							</svg>
+							<span data-i18n="dlBtn">Download on FreeMovie</span>
+						</a>
+					</div>
+
+					<div id="resume-card" class="resume-bar" hidden>
+						<div class="resume-info">
+							<strong data-i18n="resumeTitle">Saved progress found</strong>
+							<span id="resume-detail" class="mono"></span>
+						</div>
+						<span class="resume-hint" data-i18n="resumeHint">Load the video to continue where you left off.</span>
+					</div>
+				</section>
+
+				<aside class="info-column" aria-label="Player settings and instructions">
+					<div class="panel">
+						<h2 class="panel-title" data-i18n="prefsTitle">Playback preferences</h2>
+						<div class="field-group">
+							<label for="choice-translation" data-i18n="choiceLangLabel">Choice buttons language</label>
+							<select id="choice-translation" class="select-input">
+								<option value="fa">فارسی (Persian)</option>
+								<option value="en" selected>English</option>
+								<option value="fr">Français (French)</option>
+								<option value="ru">Русский (Russian)</option>
+							</select>
+						</div>
+						<div class="field-group">
+							<label for="subtitle-default" data-i18n="subLangLabel">Subtitle language</label>
+							<select id="subtitle-default" class="select-input">
+								<option value="off">Off</option>
+								<option value="English" selected>English</option>
+								<option value="Persian">فارسی (Persian)</option>
+								<option value="Arabic">العربية (Arabic)</option>
+								<option value="Spanish">Español (Spanish)</option>
+								<option value="French">Français (French)</option>
+								<option value="French Forced">Français (Forced)</option>
+								<option value="German">Deutsch (German)</option>
+								<option value="Greek">Ελληνικά (Greek)</option>
+								<option value="Hebrew">עברית (Hebrew)</option>
+								<option value="Hungarian">Magyar (Hungarian)</option>
+								<option value="Indonesian">Bahasa Indonesia</option>
+								<option value="Korean">한국어 (Korean)</option>
+								<option value="Polish">Polski (Polish)</option>
+								<option value="Portuguese">Português (Portuguese)</option>
+								<option value="Russian">Русский (Russian)</option>
+								<option value="Turkish">Türkçe (Turkish)</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="panel">
+						<h2 class="panel-title" data-i18n="guideTitle">Quick notes</h2>
+						<ul class="notes-list">
+							<li data-i18n="noteBrowser">Best supported on Google Chrome, Edge, or Chromium browsers (codec support varies in Firefox).</li>
+							<li data-i18n="noteSubs">Switch subtitles anytime from the built-in player control bar. No right-click workaround needed.</li>
+							<li data-i18n="noteReleases">Tested releases:
+								<code class="mono">Black.Mirror.Bandersnatch.2018.720p.WEB-DL.x264.DUAL.mkv</code>,
+								<code class="mono">MULTi.1080p.NF.WEB-DL.x264-NSP.mkv</code>,
+								<code class="mono">MULTi.720p.NF.WEB-DL.x264-NSP.mkv</code>.
+							</li>
+						</ul>
+					</div>
+
+					<div class="panel">
+						<h2 class="panel-title" data-i18n="keysTitle">Keyboard shortcuts</h2>
+						<dl class="shortcuts-grid">
+							<div><dt><kbd>Space</kbd></dt><dd data-i18n="keyPlay">Play / Pause</dd></div>
+							<div><dt><kbd>F</kbd></dt><dd data-i18n="keyFull">Fullscreen</dd></div>
+							<div><dt><kbd>M</kbd></dt><dd data-i18n="keyMute">Mute audio</dd></div>
+							<div><dt><kbd>R</kbd></dt><dd data-i18n="keyRestart">Restart film</dd></div>
+							<div><dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd data-i18n="keyJump">Prev / next choice</dd></div>
+							<div><dt><kbd>↑</kbd> / <kbd>↓</kbd></dt><dd data-i18n="keySpeed">Playback speed</dd></div>
+							<div><dt><kbd>?</kbd></dt><dd data-i18n="keyHelp">Shortcuts panel</dd></div>
+						</dl>
+					</div>
+				</aside>
+			</main>
+
+			<footer class="site-footer">
+				<div class="footer-links">
+					<a href="https://freemovieir.github.io/movie/index.html?id=569547" target="_blank" rel="noopener noreferrer" data-i18n="footerFreeMovie">Bandersnatch on FreeMovie</a>
+					<span aria-hidden="true">·</span>
+					<a href="https://github.com/FreeMovieIR/BandersnatchInteractive" target="_blank" rel="noopener noreferrer">GitHub</a>
+				</div>
+				<div class="footer-credits">
+					<span data-i18n="creditsLabel">Credits:</span>
+					<a href="https://github.com/joric/bandersnatch/" target="_blank" rel="noopener noreferrer">joric</a>,
+					<a href="https://github.com/mehotkhan" target="_blank" rel="noopener noreferrer">Mehotkhan</a>,
+					<a href="https://github.com/CyberShadow" target="_blank" rel="noopener noreferrer">CyberShadow</a>,
+					<a href="https://github.com/FreeMovieIR" target="_blank" rel="noopener noreferrer">FreeMovieIR</a>
+				</div>
+			</footer>
 		</div>
-		</section>
 
+		<!-- Interactive Player View -->
+		<div id="wrapper-video" class="player-wrapper" hidden>
+			<video id="video" preload="metadata" playsinline width="1280" height="720">
+				<source id="video-source" src="">
+				<track label="English" kind="subtitles" srclang="en"
+					src="subtitle/Black.Mirror.Bandersnatch.2018.WEBRip.x264-NoGRP.vtt" default>
+				<track label="Persian" kind="subtitles" srclang="fa"
+					src="subtitle/Black.Mirror.Bandersnatch.2018.WEBRip.x264-NoGRP-persian-vtt-sharp.vtt">
+				<track label="Arabic" kind="subtitles" srclang="ar"
+					src="subtitle/Black.Mirror.Bandersnatch.2018-arabic.vtt">
+				<track label="Spanish" kind="subtitles" srclang="es"
+					src="subtitle/Black.Mirror.Bandersnatch.2018.720p.espanish.vtt">
+				<track label="Hebrew" kind="subtitles" srclang="he"
+					src="subtitle/Black.Mirror.Bandersnatch.2018.Web-05.12.14-NF-UniHebSubs-hebrew.vtt">
+				<track label="Portuguese" kind="subtitles" srclang="pt"
+					src="subtitle/Black.Mirror.Bandersnatch.2018.WEBRip.720p.portuguese.vtt">
+				<track label="Greek" kind="subtitles" srclang="el"
+					src="subtitle/black-mirror-bandersnatch-2018-nf-web-dl-720p-greek.vtt">
+				<track label="Turkish" kind="subtitles" srclang="tr"
+					src="subtitle/BlackMirror.Bandersnatch-Turkish.vtt">
+				<track label="Polish" kind="subtitles" srclang="pl"
+					src="subtitle/Czarne.lustro_.Bandersnatch.WEBRip.Netflix.pl.vtt">
+				<track label="Indonesian" kind="subtitles" srclang="id"
+					src="subtitle/Black.Mirror.Bandersnatch.2018.WEBRip.x264-NoGRP-Indonesian-vtt-sharp.vtt">
+				<track label="Russian" kind="subtitles" srclang="ru"
+					src="subtitle/BlackMirror.Bandersnatch-russian.vtt">
+				<track label="French" kind="subtitles" srclang="fr"
+					src="subtitle/Black.Mirror_.Bandersnatch.French.WEBRip.Netflix.vtt">
+				<track label="French Forced" kind="subtitles" srclang="fr"
+					src="subtitle/Black.Mirror.Bandersnatch.2018.MULTi.1080p.NF.WEB-DL.x264-NSP_track9_[fre].vtt">
+				<track label="Hungarian" kind="subtitles" srclang="hu"
+					src="subtitle/Black.Mirror.Bandersnatch.2018.720p.WEBRip.XviD.AC3-FGT-Hungarian.vtt">
+				<track label="Korean" kind="subtitles" srclang="ko"
+					src="subtitle/[SubtitleTools.com] Black.Mirror.Bandersnatch.2018.REPACK.1080p.WEB.X264-DEFLATE.Korean.vtt">
+				<track label="German" kind="subtitles" srclang="de"
+					src="subtitle/Black.Mirror.Bandersnatch.2018.WEBRip.Netflix.German.vtt">
+			</video>
 
+			<!-- Video Error State Overlay -->
+			<div id="player-error" class="player-overlay-state" role="alert" hidden>
+				<div class="overlay-card">
+					<h2 data-i18n="errTitle">Unable to play this video file</h2>
+					<p id="player-error-detail" data-i18n="errDesc">Your browser may not support this file's video or audio codec. Try opening this player in Google Chrome, Edge, or Chromium, or select a different file.</p>
+					<div class="overlay-actions">
+						<button type="button" class="btn btn-primary" id="btn-error-change-file" data-i18n="changeFileBtn">Choose another file</button>
+						<a class="btn btn-secondary" href="https://freemovieir.github.io/movie/index.html?id=569547" target="_blank" rel="noopener noreferrer" data-i18n="dlBtn">Download on FreeMovie</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- Duration Mismatch Notice -->
+			<div id="duration-warning" class="duration-toast" role="status" hidden>
+				<span id="duration-warning-text"></span>
+				<button type="button" class="icon-btn" id="btn-dismiss-duration" aria-label="Dismiss notice">✕</button>
+			</div>
+
+			<!-- Top Player Bar -->
+			<div class="player-topbar" id="player-topbar">
+				<div class="topbar-left">
+					<button type="button" class="icon-btn" id="btn-back-launcher" aria-label="Back to file selector" title="Back to file selector">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<polyline points="15 18 9 12 15 6" />
+						</svg>
+					</button>
+					<div class="now-playing">
+						<span class="now-title">Bandersnatch</span>
+						<span class="now-segment mono" id="segment-badge">1A</span>
+					</div>
+				</div>
+				<div class="topbar-right">
+					<button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-history" data-i18n="historyBtn">History</button>
+					<button type="button" class="icon-btn" id="btn-open-help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button>
+					<a class="btn btn-ghost btn-sm" href="https://freemovieir.github.io/movie/index.html?id=569547" target="_blank" rel="noopener noreferrer" data-i18n="dlShort">FreeMovie</a>
+				</div>
+			</div>
+
+			<!-- Center Play Indicator (briefly shown on pause/click) -->
+			<div class="choice-layer controls" id="choice-layer">
+				<div id="choice-bar" class="choice-bar" hidden>
+					<div class="choice-timer-track" aria-hidden="true">
+						<div id="progress"></div>
+					</div>
+					<div id="choiceCaption" class="choice-caption"></div>
+					<div class="buttons">
+						<ul id="choices" aria-label="Story choices"></ul>
+						<ul id="interactionZones" hidden></ul>
+						<ul id="nextSegments" hidden></ul>
+						<ul id="nextSegment" hidden></ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- Bottom Custom Player Controls -->
+			<div class="player-controls" id="player-controls">
+				<div class="seek-row">
+					<span class="time-label mono" id="time-current">00:00</span>
+					<div class="segment-seek" id="segment-seek" role="slider" tabindex="0" aria-label="Segment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+						<div class="segment-seek-fill" id="segment-seek-fill"></div>
+					</div>
+					<span class="time-label mono" id="time-duration">00:00</span>
+				</div>
+
+				<div class="control-row">
+					<div class="control-group">
+						<button type="button" class="icon-btn" id="btn-prev-zone" aria-label="Previous segment or choice" title="Previous (Left Arrow)">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<polygon points="19 20 9 12 19 4 19 20" />
+								<line x1="5" y1="19" x2="5" y2="5" />
+							</svg>
+						</button>
+						<button type="button" class="icon-btn icon-btn-primary" id="btn-play-pause" aria-label="Play or pause" title="Play / Pause (Space)">
+							<svg id="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<polygon points="5 3 19 12 5 21 5 3" />
+							</svg>
+							<svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+								<rect x="6" y="4" width="4" height="16" />
+								<rect x="14" y="4" width="4" height="16" />
+							</svg>
+						</button>
+						<button type="button" class="icon-btn" id="btn-next-zone" aria-label="Next segment or choice" title="Next (Right Arrow)">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<polygon points="5 4 15 12 5 20 5 4" />
+								<line x1="19" y1="5" x2="19" y2="19" />
+							</svg>
+						</button>
+
+						<div class="volume-control">
+							<button type="button" class="icon-btn" id="btn-mute" aria-label="Mute or unmute" title="Mute (M)">
+								<svg id="icon-vol-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+									<path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+									<path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+								</svg>
+								<svg id="icon-vol-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+									<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+									<line x1="23" y1="9" x2="17" y2="15" />
+									<line x1="17" y1="9" x2="23" y2="15" />
+								</svg>
+							</button>
+							<input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+						</div>
+					</div>
+
+					<div class="control-group control-group-right">
+						<label class="sr-only" for="player-sub-select">Subtitle</label>
+						<select id="player-sub-select" class="compact-select" aria-label="Subtitle language" title="Subtitle">
+							<option value="off">CC: Off</option>
+						</select>
+
+						<label class="sr-only" for="player-choice-lang">Choice language</label>
+						<select id="player-choice-lang" class="compact-select" aria-label="Choice buttons language" title="Choice language">
+							<option value="fa">Choices: FA</option>
+							<option value="en">Choices: EN</option>
+							<option value="fr">Choices: FR</option>
+							<option value="ru">Choices: RU</option>
+						</select>
+
+						<label class="sr-only" for="player-speed-select">Playback speed</label>
+						<select id="player-speed-select" class="compact-select mono" aria-label="Playback speed" title="Playback speed">
+							<option value="0.5">0.5x</option>
+							<option value="1" selected>1x</option>
+							<option value="1.25">1.25x</option>
+							<option value="1.5">1.5x</option>
+							<option value="2">2x</option>
+						</select>
+
+						<button type="button" class="icon-btn" id="btn-fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<polyline points="15 3 21 3 21 9" />
+								<polyline points="9 21 3 21 3 15" />
+								<line x1="21" y1="3" x2="14" y2="10" />
+								<line x1="3" y1="21" x2="10" y2="14" />
+							</svg>
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- History / Branch Drawer -->
+			<aside id="history-drawer" class="history-drawer" aria-label="Story branch history" hidden>
+				<div class="drawer-header">
+					<h2 data-i18n="historyTitle">Branch history</h2>
+					<button type="button" class="icon-btn" id="btn-close-history" aria-label="Close history">✕</button>
+				</div>
+				<p class="drawer-desc" data-i18n="historyDesc">Jump back to any visited chapter or explore an alternate choice.</p>
+				<div id="history-list" class="history-list"></div>
+				<div class="drawer-footer">
+					<button type="button" class="btn btn-ghost btn-sm" id="btn-restart-film" data-i18n="restartBtn">Restart film</button>
+					<button type="button" class="btn btn-ghost btn-sm" id="btn-player-reset" data-i18n="resetBtn">Reset progress</button>
+				</div>
+			</aside>
+		</div>
+
+		<!-- Reset Confirmation Modal -->
+		<div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" hidden>
+			<div class="modal-card">
+				<h2 id="reset-modal-title" data-i18n="resetModalTitle">Reset watch history?</h2>
+				<p data-i18n="resetModalDesc">This clears all saved choices, visited chapters, and branch memory stored in your browser.</p>
+				<div class="modal-actions">
+					<button type="button" class="btn btn-ghost" id="btn-cancel-reset" data-i18n="cancelBtn">Cancel</button>
+					<button type="button" class="btn btn-danger" id="btn-confirm-reset" data-i18n="confirmResetBtn">Reset all</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Keyboard Shortcuts Modal -->
+		<div id="help-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" hidden>
+			<div class="modal-card">
+				<div class="modal-header">
+					<h2 id="help-modal-title" data-i18n="keysTitle">Keyboard shortcuts</h2>
+					<button type="button" class="icon-btn" id="btn-close-help" aria-label="Close shortcuts">✕</button>
+				</div>
+				<dl class="shortcuts-grid">
+					<div><dt><kbd>Space</kbd></dt><dd data-i18n="keyPlay">Play / Pause</dd></div>
+					<div><dt><kbd>F</kbd></dt><dd data-i18n="keyFull">Fullscreen</dd></div>
+					<div><dt><kbd>M</kbd></dt><dd data-i18n="keyMute">Mute audio</dd></div>
+					<div><dt><kbd>R</kbd></dt><dd data-i18n="keyRestart">Restart film</dd></div>
+					<div><dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd data-i18n="keyJump">Prev / next choice</dd></div>
+					<div><dt><kbd>↑</kbd> / <kbd>↓</kbd></dt><dd data-i18n="keySpeed">Playback speed</dd></div>
+					<div><dt><kbd>0–9</kbd></dt><dd data-i18n="keyPhone">Phone keypad scene</dd></div>
+					<div><dt><kbd>Esc</kbd></dt><dd data-i18n="keyEsc">Close panel</dd></div>
+				</dl>
+				<div class="modal-footer-link">
+					<a href="https://freemovieir.github.io/movie/index.html?id=569547" target="_blank" rel="noopener noreferrer" data-i18n="dlBtn">Download on FreeMovie</a>
+				</div>
+			</div>
+		</div>
 	</div>
 </body>
-
-<script>
-	var select = document.getElementById('choice-translation');
-	select.addEventListener('change',(e)=>{
-	translated_choices = window[select.value];
-	console.log(select.value);
-	momentsBySegment = switch_choices();
-	})
-</script>
 
 </html>
